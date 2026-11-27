@@ -5,8 +5,33 @@ export function createControls(settings, actions) {
     container: document.querySelector("#gui"),
     title: "單山 · 參數",
   });
-  gui.add(settings, "heightThreshold", 0, 3.5, 0.001).name("Height threshold");
+  gui
+    .add(settings, "heightThreshold", 0, 3.5, 0.001)
+    .name("Height threshold")
+    .onChange(() => actions.svgChanged());
   gui.add(settings, "hideBaseInk").name("隱藏底墨");
+  gui
+    .add(settings, "previewSvg")
+    .name("Preview SVG")
+    .onChange(() => actions.syncSvgPreview());
+  const plot = gui.addFolder("SVG / Plot");
+  plot
+    .add(settings, "paperWidth", 50, 600, 1)
+    .name("紙寬 mm")
+    .onChange(() => actions.svgChanged());
+  plot
+    .add(settings, "paperHeight", 50, 600, 1)
+    .name("紙高 mm")
+    .onChange(() => actions.svgChanged());
+  plot
+    .add(settings, "ringSpacing", 0.02, 0.5, 0.01)
+    .name("圈距 mm")
+    .onChange(() => actions.svgChanged());
+  plot
+    .add(settings, "svgStrokeWidth", 0.03, 0.5, 0.01)
+    .name("筆畫寬 mm")
+    .onChange(() => actions.svgChanged());
+  plot.close();
   const lines = gui.addFolder("線距 · z 軸");
   lines
     .add(settings, "lineSpacingMin", 0.006, 0.12, 0.001)
@@ -25,15 +50,27 @@ export function createControls(settings, actions) {
     .add(settings, "pointSpacingMax", 0.006, 0.1, 0.001)
     .name("最大點距")
     .onFinishChange(() => actions.rebuild());
-  gui.add(settings, "dotOffset", 0, 0.04, 0.0001).name("墨點 y offset");
+  gui
+    .add(settings, "dotOffset", 0, 0.04, 0.0001)
+    .name("墨點 y offset")
+    .onChange(() => actions.svgChanged());
   gui
     .add(settings, "dotZJitter", 0, 0.02, 0.0001)
     .name("墨點 z jitter")
     .onFinishChange(() => actions.rebuild());
-  gui.add(settings, "dotRadius", 0.001, 0.009, 0.0001).name("墨點大小");
+  gui
+    .add(settings, "dotRadius", 0.001, 0.009, 0.0001)
+    .name("墨點大小")
+    .onChange(() => actions.svgChanged());
   const foot = gui.addFolder("山腳墨圈");
-  foot.add(settings, "showFootDots").name("山腳墨點");
-  foot.add(settings, "footBand", 0, 0.08, 0.001).name("山腳帶寬");
+  foot
+    .add(settings, "showFootDots")
+    .name("山腳墨點")
+    .onChange(() => actions.svgChanged());
+  foot
+    .add(settings, "footBand", 0, 0.08, 0.001)
+    .name("山腳帶寬")
+    .onChange(() => actions.svgChanged());
   foot
     .add(settings, "footSpacing", 0.006, 0.04, 0.001)
     .name("山腳點距")
@@ -63,10 +100,14 @@ export function createControls(settings, actions) {
     .onFinishChange(() => actions.rebuild(true));
   shape.close();
   const layers = gui.addFolder("圖層檢視");
-  layers.add(settings, "showDots").name("墨點");
+  layers
+    .add(settings, "showDots")
+    .name("墨點")
+    .onChange(() => actions.svgChanged());
   layers.close();
   gui.add(actions, "resetView").name("還原視角");
   gui.add(actions, "resetAll").name("還原參考設定");
+  gui.add(actions, "saveSVG").name("儲存 SVG");
   gui.add(actions, "savePNG").name("儲存 PNG · 2160 × 3840");
   return gui;
 }

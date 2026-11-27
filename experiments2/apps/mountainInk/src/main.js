@@ -23,6 +23,7 @@ import {
   footDotsShader,
 } from "./shaders.js";
 import { createControls } from "./controls.js";
+import { createSvgPreview } from "./svg-preview.js";
 import "./style.css";
 
 const canvas = document.querySelector("#artwork");
@@ -44,6 +45,11 @@ const defaults = Object.freeze({
   hideBaseInk: false,
   showDots: true,
   showFootDots: true,
+  previewSvg: false,
+  paperWidth: 148,
+  paperHeight: 210,
+  ringSpacing: 0.1,
+  svgStrokeWidth: 0.1,
 });
 const settings = { ...defaults };
 const reportError = (error) => {
@@ -56,6 +62,8 @@ async function start() {
   if (!navigator.gpu) throw new Error("此瀏覽器未提供 WebGPU");
   await init();
   const device = await Device.create(canvas);
+  let svgPreview;
+  let geometryRevision = 0;
   const uniforms = UniformBlock.create(
     {
       viewProj: "mat4",
@@ -86,6 +94,7 @@ async function start() {
     orbit.snapPitch(0.22);
     orbit.snapRadius(15.8);
     orbit.update(0, camera);
+    svgPreview?.invalidate();
   };
   resetView();
   const response = await fetch(`${import.meta.env.BASE_URL}ink.jpg`);
@@ -127,6 +136,7 @@ async function start() {
       .setIndexBuffer(ib, data.indices.length, "uint32");
     return {
       mesh,
+      data: meshData,
       free() {
         mesh.free();
         vb.free();
@@ -165,6 +175,7 @@ async function start() {
       });
     return {
       mesh,
+      data,
       count: data.count,
       free() {
         mesh.free();
@@ -213,6 +224,7 @@ async function start() {
   const footBind = BindGroup.fromBuffer(device, footDraw, uniformBuffer);
   const paperBind = BindGroup.fromBuffer(device, paperDraw, uniformBuffer);
   const updateStatus = () => {
+    if (settings.previewSvg) return;
     status.classList.remove("error");
     status.textContent = `${dots.count.toLocaleString()} 山面取樣 · ${foot.count.toLocaleString()} 山腳取樣 · seed ${settings.seed}`;
   };
@@ -238,7 +250,9 @@ async function start() {
         foot.free();
         foot = nextFoot;
       }
+      geometryRevision++;
       updateStatus();
+      svgPreview?.invalidate();
     } catch (error) {
       reportError(error);
     }
@@ -298,10 +312,11 @@ async function start() {
   const loop = () => {
     if (stopped) return;
     const now = performance.now();
-    orbit.update(Math.min((now - lastTime) / 1000, 0.1), camera);
+    if (!settings.previewSvg)
+      orbit.update(Math.min((now - lastTime) / 1000, 0.1), camera);
     lastTime = now;
     try {
-      if (!exporting) render();
+      if (!exporting && !settings.previewSvg) render();
     } catch (error) {
       stopped = true;
       reportError(error);
@@ -342,14 +357,83 @@ async function start() {
       render();
     }
   };
+  const snapshot = () => {
+    const view = camera.getViewMatrix();
+    let viewProjection;
+    // Export at physical sheet aspect, independently of the viewport/DPR.
+    try {
+      camera.setAspect(settings.paperWidth / settings.paperHeight);
+      viewProjection = camera.getViewProjectionMatrix();
+    } finally {
+      camera.setAspect(canvas.width / canvas.height);
+    }
+    const plotSettings = {
+      heightThreshold: settings.heightThreshold,
+      dotOffset: settings.dotOffset,
+      dotRadius: settings.dotRadius,
+      footBand: settings.footBand,
+      showDots: settings.showDots,
+      showFootDots: settings.showFootDots,
+    };
+    const paper = {
+      width: settings.paperWidth,
+      height: settings.paperHeight,
+      ringSpacing: settings.ringSpacing,
+      strokeWidth: settings.svgStrokeWidth,
+    };
+    return {
+      key: JSON.stringify([
+        geometryRevision,
+        Array.from(viewProjection),
+        plotSettings,
+        paper,
+      ]),
+      payload: {
+        mesh: mountain.data,
+        surfaceDots: dots.data,
+        footDots: foot.data,
+        viewProjection,
+        right: [view[0], view[4], view[8]],
+        settings: plotSettings,
+        paper,
+      },
+    };
+  };
+  svgPreview = createSvgPreview({
+    settings,
+    paperElement: document.querySelector("#paper"),
+    canvas,
+    previewElement: document.querySelector("#svg-preview"),
+    snapshot,
+    onStatus(message) {
+      status.classList.remove("error");
+      status.textContent = message;
+    },
+    onError(error) {
+      status.classList.add("error");
+      status.textContent = `SVG：${error.message ?? error}`;
+      console.error(error);
+    },
+  });
+  const syncSvgPreview = () => {
+    svgPreview.setEnabled();
+    document.querySelector(".hint").innerHTML = settings.previewSvg
+      ? "SVG 線稿預覽 · 尺寸以毫米為單位<br>關閉預覽可轉動視角"
+      : "拖曳轉動 · 滾輪縮放<br>還原視角可回到參考構圖";
+    updateStatus();
+  };
   const gui = createControls(settings, {
     rebuild,
     resetView,
     savePNG,
+    saveSVG: () => svgPreview.save(),
+    syncSvgPreview,
+    svgChanged: () => svgPreview.invalidate(),
     resetAll() {
       Object.assign(settings, defaults);
       rebuild(true);
       resetView();
+      syncSvgPreview();
       gui.controllersRecursive().forEach((c) => c.updateDisplay());
     },
   });
@@ -361,6 +445,7 @@ async function start() {
       stopped = true;
       cancelAnimationFrame(raf);
       gui.destroy();
+      svgPreview.destroy();
       orbit.destroy();
       for (const r of [
         mountainBind,
