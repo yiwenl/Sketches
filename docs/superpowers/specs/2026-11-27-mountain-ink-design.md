@@ -24,4 +24,8 @@ User requested these three updates directly. Extend the existing render path:
 - Add a seeded, scattered point cloud over the xz domain. Render centers on y = dotOffset; retain only raw height > 0 and abs(raw height - heightThreshold) <= footBand. Keeping a bounded band (rather than all lower heights) avoids a rectangular field of dots around the mountain. Use the existing depth buffer.
 - Add independently seeded per-dot z jitter, recomputing unoffset height at the displaced xz coordinate. Default amplitude 0.003; zero restores the previous sampling.
 - Add an invert color toggle for the sampled ink wash only, using 1 - ink before applying wash strength.
-Expose footprint visibility, band width and sample spacing. Default footBand 0.006, footSpacing 0.02. No Belfast changes or new dependencies.
+Expose footprint visibility, band width and sample spacing. Default footBand 0.002, footSpacing 0.02. No Belfast changes or new dependencies.
+
+
+## Follow-up: hidden wash with retained occlusion
+User requested a toggle that hides the mountain wash while retaining occlusion of rear ink dots. Add a top-level `hideBaseInk` toggle, default false, replacing the old visibility switch that removed the mesh draw entirely. Always draw the mountain and preserve the existing height cutoff and depth writes. Current Belfast WASM has no canvas color-write mask; its depthOnly target is incompatible with canvas depth. The app-only implementation shares `paperColor(pixelXY)` between background and hidden mountain, including white outside the paper boundary. This produces the dots-only appearance without alpha blending/sorting. Validation compares raw canvas ink pixel masks before/after hiding and checks pure-paper equality, threshold changes, geometry rebuilds, resize and export.

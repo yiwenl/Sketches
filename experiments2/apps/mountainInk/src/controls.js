@@ -6,6 +6,7 @@ export function createControls(settings, actions) {
     title: "單山 · 參數",
   });
   gui.add(settings, "heightThreshold", 0, 3.5, 0.001).name("Height threshold");
+  gui.add(settings, "hideBaseInk").name("隱藏底墨");
   const lines = gui.addFolder("線距 · z 軸");
   lines
     .add(settings, "lineSpacingMin", 0.006, 0.12, 0.001)
@@ -62,7 +63,6 @@ export function createControls(settings, actions) {
     .onFinishChange(() => actions.rebuild(true));
   shape.close();
   const layers = gui.addFolder("圖層檢視");
-  layers.add(settings, "showMesh").name("山體與底墨");
   layers.add(settings, "showDots").name("墨點");
   layers.close();
   gui.add(actions, "resetView").name("還原視角");

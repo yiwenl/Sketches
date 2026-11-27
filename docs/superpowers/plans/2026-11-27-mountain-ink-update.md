@@ -9,7 +9,7 @@
 User has authorized these updates. Preserve shared raw-height clipping, seed stability, export and existing controls. No changes to Belfast. Footprint samples must not become a full rectangular ground field; z jitter must follow the displaced surface height; inversion must affect only the wash.
 
 - [x] Extend src/mountain.js and test/mountain.test.js with dotZJitter (default 0 at module level) and createFootDots(shape,{footSpacing}). Test bounds, deterministic independent RNG, height reevaluation and bounded density before implementation.
-- [x] Update src/main.js, src/shaders.js and src/controls.js: defaults jitter 0.003, foot band 0.006, foot spacing 0.02; new draw/resources/rebuild/cleanup; visibility, width, density, jitter and invert controls. Threshold and invert changes stay uniform-only.
+- [x] Update src/main.js, src/shaders.js and src/controls.js: defaults jitter 0.003, foot band 0.002, foot spacing 0.02; new draw/resources/rebuild/cleanup; visibility, width, density, jitter and invert controls. Threshold and invert changes stay uniform-only.
 - [x] Run tests/build, verify actual WebGPU controls/empty clipping/invert isolation/export, inspect screenshot; update README and saved artwork.
 
 

@@ -37,11 +37,11 @@ const defaults = Object.freeze({
   dotOffset: 0.004,
   dotZJitter: 0.003,
   dotRadius: 0.0062,
-  footBand: 0.006,
+  footBand: 0.002,
   footSpacing: 0.02,
   inkWash: 0.028,
   invertInk: false,
-  showMesh: true,
+  hideBaseInk: false,
   showDots: true,
   showFootDots: true,
 });
@@ -103,7 +103,7 @@ async function start() {
     bitmap.close();
   }
   // Current Belfast supports image + uniform only with its shadow layout.
-  // Bake the River wash into vertex data to keep this study to two mountain draws.
+  // Bake the River wash into vertex data so it shares the mountain draw.
   const makeMesh = (meshData) => {
     const data = bakeInkIntoMesh(meshData, inkImage);
     const vb = Buffer.fromData(
@@ -269,7 +269,7 @@ async function start() {
     uniforms.set("effects", [
       settings.footBand,
       settings.invertInk ? 1 : 0,
-      0,
+      settings.hideBaseInk ? 1 : 0,
       0,
     ]);
     uniformBuffer.write(device, uniforms);
@@ -282,7 +282,8 @@ async function start() {
         depth: true,
       });
       frame.render(paperDraw, paperBind);
-      if (settings.showMesh) frame.render(mountainDraw, mountainBind);
+      // Hiding the wash must not remove the surface's depth occlusion.
+      frame.render(mountainDraw, mountainBind);
       if (settings.showFootDots && foot.count)
         frame.render(footDraw, footBind, foot.count);
       if (settings.showDots && dots.count)

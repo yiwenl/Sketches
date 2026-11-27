@@ -6,7 +6,7 @@ struct Scene {
   up: vec4<f32>,
   settings: vec4<f32>, // threshold, y offset, ink radius, ink wash strength
   paper: vec4<f32>, // render width, height, seed, srgb target flag
-  effects: vec4<f32>, // footprint height band, invert wash, padding
+  effects: vec4<f32>, // footprint height band, invert wash, hide base ink, padding
 }
 @group(0) @binding(0) var<uniform> scene: Scene;
 fn keepHeight(h: f32) -> bool { return h > scene.settings.x; }
@@ -27,26 +27,29 @@ fn fbm(p: vec2<f32>) -> f32 {
 fn outputColor(c: vec3<f32>) -> vec4<f32> {
   return vec4<f32>(select(c, pow(max(c, vec3<f32>(0)), vec3<f32>(2.2)), scene.paper.w > 0.5), 1);
 }
+// Screen-space coordinates keep the invisible occluder identical to the paper,
+// including grain, resize/export resolution and the white outside its edges.
+fn paperColor(pixel: vec2<f32>) -> vec3<f32> {
+  let uv = pixel / scene.paper.xy;
+  let p = uv * vec2<f32>(2160, 3840);
+  let edgeX = (noise(vec2<f32>(p.y*.15, 7))-.5)*.0015 + (noise(vec2<f32>(p.y*.021, 3))-.5)*.002;
+  let edgeY = (noise(vec2<f32>(p.x*.16, 11))-.5)*.0008 + (noise(vec2<f32>(p.x*.023, 9))-.5)*.0012;
+  if (uv.x < .048+edgeX || uv.x > .952+edgeX || uv.y < .027+edgeY || uv.y > .973+edgeY) { return vec3<f32>(1); }
+  let mottling = (fbm(p*.024)-.5)*.027 + (fbm(p*.1)-.5)*.018;
+  let fibers = (noise(p*vec2<f32>(.4,.13))-.5)*.012;
+  let grain = (hash(p)-.5)*.009;
+  return vec3<f32>(.894, .894, .862) + mottling + fibers + grain;
+}
 `;
 
 export const paperShader =
   shared +
   /* wgsl */ `
-struct Out { @builtin(position) position: vec4<f32>, @location(0) uv: vec2<f32> }
-@vertex fn vs_main(@location(0) pos: vec2<f32>) -> Out {
-  return Out(vec4<f32>(pos, 0.99999, 1), vec2<f32>(pos.x*.5+.5, .5-pos.y*.5));
+@vertex fn vs_main(@location(0) pos: vec2<f32>) -> @builtin(position) vec4<f32> {
+  return vec4<f32>(pos, 0.99999, 1);
 }
-@fragment fn fs_main(input: Out) -> @location(0) vec4<f32> {
-  let uv = input.uv;
-  let p = uv * vec2<f32>(2160, 3840);
-  let edgeX = (noise(vec2<f32>(p.y*.15, 7))-.5)*.0015 + (noise(vec2<f32>(p.y*.021, 3))-.5)*.002;
-  let edgeY = (noise(vec2<f32>(p.x*.16, 11))-.5)*.0008 + (noise(vec2<f32>(p.x*.023, 9))-.5)*.0012;
-  if (uv.x < .048+edgeX || uv.x > .952+edgeX || uv.y < .027+edgeY || uv.y > .973+edgeY) { discard; }
-  let mottling = (fbm(p*.024)-.5)*.027 + (fbm(p*.1)-.5)*.018;
-  let fibers = (noise(p*vec2<f32>(.4,.13))-.5)*.012;
-  let grain = (hash(p)-.5)*.009;
-  let color = vec3<f32>(.894, .894, .862) + mottling + fibers + grain;
-  return outputColor(color);
+@fragment fn fs_main(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
+  return outputColor(paperColor(position.xy));
 }
 `;
 
@@ -66,6 +69,9 @@ struct Out {
 @fragment fn fs_main(input: Out) -> @location(0) vec4<f32> {
   let ink = select(input.ink, 1.0-input.ink, scene.effects.y > 0.5);
   if (!keepHeight(input.height)) { discard; }
+  // Belfast's canvas path has no color-write mask. Paint the exact background
+  // while still writing mountain depth, without transparent blending/sorting.
+  if (scene.effects.z > 0.5) { return outputColor(paperColor(input.position.xy)); }
   let n = normalize(input.normal);
   let shade = 1.0 - max(dot(n, normalize(vec3<f32>(-.7, 1, 1.1))), 0.0);
   let fibers = (fbm(input.uv*vec2<f32>(280, 16))-.5)*.018;
