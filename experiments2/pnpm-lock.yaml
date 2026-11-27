@@ -477,6 +477,19 @@ importers:
         specifier: ^1.2.3
         version: 1.2.3(vite@8.0.10)
 
+  apps/mountainInk:
+    dependencies:
+      '@belfast/wasm':
+        specifier: link:../../../../belfast/packages/belfast-wasm
+        version: link:../../../../belfast/packages/belfast-wasm
+      lil-gui:
+        specifier: ^0.19.1
+        version: 0.19.2
+    devDependencies:
+      vite:
+        specifier: ^8.0.10
+        version: 8.0.10(@types/node@20.19.8)
+
   apps/window:
     dependencies:
       '@alfrid':

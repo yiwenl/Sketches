@@ -1,0 +1,113 @@
+// Mountain mesh and surface dots share the pre-offset height predicate.
+const shared = /* wgsl */ `
+struct Scene {
+  viewProj: mat4x4<f32>,
+  right: vec4<f32>,
+  up: vec4<f32>,
+  settings: vec4<f32>, // threshold, y offset, ink radius, ink wash strength
+  paper: vec4<f32>, // render width, height, seed, srgb target flag
+  effects: vec4<f32>, // footprint height band, invert wash, padding
+}
+@group(0) @binding(0) var<uniform> scene: Scene;
+fn keepHeight(h: f32) -> bool { return h > scene.settings.x; }
+fn keepFootHeight(h: f32) -> bool {
+  return h > 0.0 && scene.effects.x > 0.0 && abs(h - scene.settings.x) <= scene.effects.x;
+}
+fn hash(p: vec2<f32>) -> f32 {
+  return fract(sin(dot(p, vec2<f32>(127.1, 311.7))) * 43758.5453);
+}
+fn noise(p: vec2<f32>) -> f32 {
+  let i = floor(p); let f = fract(p); let u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2<f32>(1, 0)), u.x),
+    mix(hash(i + vec2<f32>(0, 1)), hash(i + vec2<f32>(1, 1)), u.x), u.y);
+}
+fn fbm(p: vec2<f32>) -> f32 {
+  return noise(p)*0.54 + noise(p*2.03+5.7)*0.27 + noise(p*4.09+13.1)*0.13 + noise(p*8.1)*0.06;
+}
+fn outputColor(c: vec3<f32>) -> vec4<f32> {
+  return vec4<f32>(select(c, pow(max(c, vec3<f32>(0)), vec3<f32>(2.2)), scene.paper.w > 0.5), 1);
+}
+`;
+
+export const paperShader =
+  shared +
+  /* wgsl */ `
+struct Out { @builtin(position) position: vec4<f32>, @location(0) uv: vec2<f32> }
+@vertex fn vs_main(@location(0) pos: vec2<f32>) -> Out {
+  return Out(vec4<f32>(pos, 0.99999, 1), vec2<f32>(pos.x*.5+.5, .5-pos.y*.5));
+}
+@fragment fn fs_main(input: Out) -> @location(0) vec4<f32> {
+  let uv = input.uv;
+  let p = uv * vec2<f32>(2160, 3840);
+  let edgeX = (noise(vec2<f32>(p.y*.15, 7))-.5)*.0015 + (noise(vec2<f32>(p.y*.021, 3))-.5)*.002;
+  let edgeY = (noise(vec2<f32>(p.x*.16, 11))-.5)*.0008 + (noise(vec2<f32>(p.x*.023, 9))-.5)*.0012;
+  if (uv.x < .048+edgeX || uv.x > .952+edgeX || uv.y < .027+edgeY || uv.y > .973+edgeY) { discard; }
+  let mottling = (fbm(p*.024)-.5)*.027 + (fbm(p*.1)-.5)*.018;
+  let fibers = (noise(p*vec2<f32>(.4,.13))-.5)*.012;
+  let grain = (hash(p)-.5)*.009;
+  let color = vec3<f32>(.894, .894, .862) + mottling + fibers + grain;
+  return outputColor(color);
+}
+`;
+
+export const mountainShader =
+  shared +
+  /* wgsl */ `
+struct Out {
+  @builtin(position) position: vec4<f32>,
+  @location(0) uv: vec2<f32>,
+  @location(1) normal: vec3<f32>,
+  @location(2) height: f32,
+  @location(3) ink: f32,
+}
+@vertex fn vs_main(@location(0) pos: vec3<f32>, @location(1) uv: vec2<f32>, @location(2) normalInk: vec4<f32>) -> Out {
+  return Out(scene.viewProj*vec4<f32>(pos, 1), uv, normalInk.xyz, pos.y, normalInk.w);
+}
+@fragment fn fs_main(input: Out) -> @location(0) vec4<f32> {
+  let ink = select(input.ink, 1.0-input.ink, scene.effects.y > 0.5);
+  if (!keepHeight(input.height)) { discard; }
+  let n = normalize(input.normal);
+  let shade = 1.0 - max(dot(n, normalize(vec3<f32>(-.7, 1, 1.1))), 0.0);
+  let fibers = (fbm(input.uv*vec2<f32>(280, 16))-.5)*.018;
+  let wash = (1.0-ink)*scene.settings.w;
+  let grain = (hash(input.position.xy)-.5)*.008;
+  let color = vec3<f32>(.987, .984, .954) - wash - shade*.035 + fibers + grain;
+  return outputColor(color);
+}
+`;
+
+function createInkShader(foot = false) {
+  return (
+    shared +
+    /* wgsl */ `
+struct Out {
+  @builtin(position) position: vec4<f32>,
+  @location(0) uv: vec2<f32>,
+  @location(1) params: vec4<f32>,
+  @location(2) @interpolate(flat) height: f32,
+}
+@vertex fn vs_main(@location(0) corner: vec2<f32>, @location(1) point: vec4<f32>, @location(2) params: vec4<f32>) -> Out {
+  var center = point.xyz;
+  ${foot ? "center.y = scene.settings.y;" : "center.y += scene.settings.y;"}
+  let radius = point.w * scene.settings.z;
+  let position = center + (scene.right.xyz*corner.x + scene.up.xyz*corner.y)*radius;
+  return Out(scene.viewProj*vec4<f32>(position, 1), corner, params, point.y);
+}
+@fragment fn fs_main(input: Out) -> @location(0) vec4<f32> {
+  if (${foot ? "!keepFootHeight(input.height)" : "!keepHeight(input.height)"}) { discard; }
+  let angle = input.params.y;
+  let c = cos(angle); let s = sin(angle);
+  let uv = vec2<f32>(c*input.uv.x - s*input.uv.y, s*input.uv.x + c*input.uv.y) * vec2<f32>(1, input.params.z);
+  let a = atan2(uv.y, uv.x);
+  let rim = .79 + sin(a*5.0 + input.params.w*19.0)*.09 + sin(a*9.0+input.params.w*7.0)*.05;
+  if (length(uv) > rim) { discard; }
+  let grain = (noise(uv*13.0 + input.params.w*30.0)-.5)*.065;
+  let ink = mix(vec3<f32>(.22,.175,.158), vec3<f32>(.37,.31,.28), input.params.x) + grain;
+  return outputColor(ink);
+}
+`
+  );
+}
+
+export const dotsShader = createInkShader();
+export const footDotsShader = createInkShader(true);
