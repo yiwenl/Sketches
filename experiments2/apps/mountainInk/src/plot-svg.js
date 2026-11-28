@@ -12,10 +12,10 @@ const DEFAULT_PAPER = {
   strokeWidth: 0.1,
 };
 const DEFAULT_SETTINGS = {
-  heightThreshold: 0.012,
+  heightThreshold: 0.16,
   dotOffset: 0.004,
   dotRadius: 0.0062,
-  footBand: 0.002,
+  footBand: 0.026,
   showDots: true,
   showFootDots: true,
 };
@@ -97,7 +97,7 @@ export function buildPlotSvg({
         : h > threshold;
       if (!eligible) continue;
       stats.eligibleDots++;
-      const center = [x, foot ? offset : Math.fround(h + offset), z];
+      const center = [x, Math.fround((foot ? threshold : h) + offset), z];
       const projected = projectPoint(center, viewProjection);
       if (
         !projected ||

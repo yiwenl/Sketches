@@ -170,9 +170,10 @@ test("height cutoff removes the base and changes occlusion instead of shifting g
   assert.equal(output.stats.visibleDots, 1);
 });
 
-test("foot points use the shared height band but render on their lifted plane", () => {
+test("foot points follow the cutoff plane with offset while retaining the raw height band", () => {
   const output = buildPlotSvg({
     ...base,
+    viewProjection: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0.1, 0, 0, 0, 0.5, 1],
     surfaceDots: dotsOf([]),
     footDots: dotsOf([
       [-0.6, 0, 0],
@@ -183,6 +184,27 @@ test("foot points use the shared height band but render on their lifted plane", 
   });
   assert.equal(output.stats.eligibleDots, 2);
   assert.equal(output.stats.visibleDots, 2);
+  // Both sides of the height band share y = 0.01 + 0.004, not their raw height.
+  assert.ok(
+    circles(output.svg).every((circle) => Math.abs(circle.cy - 103.53) < 1e-5),
+  );
+  const cutoffRim = {
+    ...base,
+    footDots: dotsOf([[0, 0.01, 0]]),
+    mesh: meshOf([
+      [-0.8, 0.012, -0.8],
+      [0.8, 0.012, -0.8],
+      [0, 0.012, 0.8],
+    ]),
+  };
+  assert.equal(buildPlotSvg(cutoffRim).stats.visibleDots, 1);
+  assert.equal(
+    buildPlotSvg({
+      ...cutoffRim,
+      settings: { ...base.settings, dotOffset: 0 },
+    }).stats.visibleDots,
+    0,
+  );
   const hidden = buildPlotSvg({
     ...base,
     footDots: dotsOf([[0, 0.01, 0]]),

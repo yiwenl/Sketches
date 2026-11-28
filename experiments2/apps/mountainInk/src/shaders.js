@@ -94,7 +94,7 @@ struct Out {
 }
 @vertex fn vs_main(@location(0) corner: vec2<f32>, @location(1) point: vec4<f32>, @location(2) params: vec4<f32>) -> Out {
   var center = point.xyz;
-  ${foot ? "center.y = scene.settings.y;" : "center.y += scene.settings.y;"}
+  ${foot ? "center.y = scene.settings.x + scene.settings.y;" : "center.y += scene.settings.y;"}
   let radius = point.w * scene.settings.z;
   let position = center + (scene.right.xyz*corner.x + scene.up.xyz*corner.y)*radius;
   return Out(scene.viewProj*vec4<f32>(position, 1), corner, params, point.y);

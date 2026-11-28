@@ -30,7 +30,7 @@ const canvas = document.querySelector("#artwork");
 const status = document.querySelector("#status");
 const defaults = Object.freeze({
   ...DEFAULT_SHAPE,
-  heightThreshold: 0.012,
+  heightThreshold: 0.16,
   lineSpacingMin: 0.016,
   lineSpacingMax: 0.052,
   pointSpacingMin: 0.008,
@@ -38,7 +38,7 @@ const defaults = Object.freeze({
   dotOffset: 0.004,
   dotZJitter: 0.003,
   dotRadius: 0.0062,
-  footBand: 0.002,
+  footBand: 0.026,
   footSpacing: 0.02,
   inkWash: 0.028,
   invertInk: false,
