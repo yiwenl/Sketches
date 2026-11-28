@@ -3,7 +3,7 @@ export const DEFAULT_SHAPE = {
   height: 1.45,
   power: 2.4,
   noiseAmplitude: 0.55,
-  noiseFrequency: 4.1,
+  noiseFrequency: 2.4,
 };
 
 const MAX_DOTS = 200000;

@@ -8,6 +8,7 @@ const MAX_CIRCLES = 250000;
 const DEFAULT_PAPER = {
   width: 148,
   height: 210,
+  margin: 10,
   ringSpacing: 0.1,
   strokeWidth: 0.1,
 };
@@ -37,7 +38,7 @@ function validateDots(dots) {
  * Build physical SVG circles from visible ink centres, with the same mountain
  * and height cutoffs as the GPU scene. Full circles represent each accepted
  * centre; irregular sprite edges/partial edge clipping are intentionally not
- * traced. hiddenDots also includes centres/circles outside the physical sheet.
+ * traced. hiddenDots also includes centres/circles outside the printable inset.
  */
 export function buildPlotSvg({
   mesh,
@@ -50,10 +51,16 @@ export function buildPlotSvg({
 }) {
   const paper = { ...DEFAULT_PAPER, ...inputPaper },
     settings = { ...DEFAULT_SETTINGS, ...inputSettings };
-  for (const key of Object.keys(DEFAULT_PAPER)) {
+  for (const key of ["width", "height", "ringSpacing", "strokeWidth"]) {
     if (!Number.isFinite(paper[key]) || paper[key] <= 0)
       throw new RangeError(`${key} must be finite and positive`);
   }
+  if (!Number.isFinite(paper.margin) || paper.margin < 0)
+    throw new RangeError("Paper margin must be finite and nonnegative");
+  const innerWidth = paper.width - 2 * paper.margin;
+  const innerHeight = paper.height - 2 * paper.margin;
+  if (innerWidth <= 0 || innerHeight <= 0)
+    throw new RangeError("Paper margin must leave a positive drawing area");
   for (const key of ["heightThreshold", "dotOffset", "dotRadius", "footBand"]) {
     if (!Number.isFinite(settings[key]) || settings[key] < 0)
       throw new RangeError(`${key} must be finite and nonnegative`);
@@ -119,20 +126,20 @@ export function buildPlotSvg({
         stats.hiddenDots++;
         continue;
       }
-      const cx = (projected.x * 0.5 + 0.5) * paper.width,
-        cy = (0.5 - projected.y * 0.5) * paper.height;
+      const cx = paper.margin + (projected.x * 0.5 + 0.5) * innerWidth,
+        cy = paper.margin + (0.5 - projected.y * 0.5) * innerHeight;
       const radius = Math.hypot(
-        (edge.x - projected.x) * paper.width * 0.5,
-        (edge.y - projected.y) * paper.height * 0.5,
+        (edge.x - projected.x) * innerWidth * 0.5,
+        (edge.y - projected.y) * innerHeight * 0.5,
       );
       const outer = radius + paper.strokeWidth * 0.5;
       if (
         !Number.isFinite(radius) ||
         radius <= 0 ||
-        cx - outer < 0 ||
-        cx + outer > paper.width ||
-        cy - outer < 0 ||
-        cy + outer > paper.height
+        cx - outer < paper.margin ||
+        cx + outer > paper.width - paper.margin ||
+        cy - outer < paper.margin ||
+        cy + outer > paper.height - paper.margin
       ) {
         stats.hiddenDots++;
         continue;

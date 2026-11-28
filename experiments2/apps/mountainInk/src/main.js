@@ -9,12 +9,8 @@ import init, {
   PerspectiveCamera,
   OrbitalControl,
 } from "@belfast/wasm";
-import {
-  DEFAULT_SHAPE,
-  createMountainMesh,
-  createInkDots,
-  createFootDots,
-} from "./mountain.js";
+import { DEFAULT_SHAPE } from "./mountain.js";
+import { DEFAULT_COMPOSITION, createMountainScene } from "./mountain-scene.js";
 import { bakeInkIntoMesh } from "./ink-map.js";
 import {
   paperShader,
@@ -27,9 +23,11 @@ import { createSvgPreview } from "./svg-preview.js";
 import "./style.css";
 
 const canvas = document.querySelector("#artwork");
+const paperElement = document.querySelector("#paper");
 const status = document.querySelector("#status");
 const defaults = Object.freeze({
   ...DEFAULT_SHAPE,
+  ...DEFAULT_COMPOSITION,
   heightThreshold: 0.16,
   lineSpacingMin: 0.016,
   lineSpacingMax: 0.052,
@@ -48,6 +46,7 @@ const defaults = Object.freeze({
   previewSvg: false,
   paperWidth: 148,
   paperHeight: 210,
+  paperMargin: 10,
   ringSpacing: 0.1,
   svgStrokeWidth: 0.1,
 });
@@ -82,21 +81,45 @@ async function start() {
     "MountainInkScene",
   );
   const camera = new PerspectiveCamera((20 * Math.PI) / 180, 9 / 16, 0.1, 100);
-  const orbit = new OrbitalControl(camera, {
-    listenerTarget: canvas,
-    radius: 15.8,
-    center: [0, 0.65, 0],
-    minRadius: 4,
-    maxRadius: 35,
-  });
+  let orbit;
   const resetView = () => {
-    orbit.snapYaw(-0.25);
-    orbit.snapPitch(0.22);
-    orbit.snapRadius(15.8);
+    // Recreate the control so reset also restores its panned centre.
+    orbit?.destroy();
+    orbit?.free();
+    orbit = new OrbitalControl(camera, {
+      listenerTarget: paperElement,
+      radius: 15.8,
+      center: [0, 0.65, 0],
+      minRadius: 4,
+      maxRadius: 35,
+      panSensitivity: 2 * Math.tan(camera.getFieldOfView() / 2),
+    });
+    orbit.snapYaw(settings.multiMountains ? 0 : -0.25);
+    orbit.snapPitch(settings.multiMountains ? 0.45 : 0.22);
+    orbit.snapRadius(settings.multiMountains ? 22 : 15.8);
     orbit.update(0, camera);
     svgPreview?.invalidate();
   };
   resetView();
+  const inputEvents = new AbortController();
+  const releaseCameraDrag = () => {
+    orbit.pointerUp("primary");
+    orbit.pointerUp("middle");
+  };
+  for (const event of ["pointercancel", "lostpointercapture"])
+    paperElement.addEventListener(event, releaseCameraDrag, {
+      signal: inputEvents.signal,
+    });
+  window.addEventListener("blur", releaseCameraDrag, {
+    signal: inputEvents.signal,
+  });
+  paperElement.addEventListener(
+    "pointerdown",
+    (event) => event.preventDefault(),
+    {
+      signal: inputEvents.signal,
+    },
+  );
   const response = await fetch(`${import.meta.env.BASE_URL}ink.jpg`);
   if (!response.ok) throw new Error(`墨底圖讀取失敗 (${response.status})`);
   const bitmap = await createImageBitmap(await response.blob());
@@ -183,9 +206,13 @@ async function start() {
       },
     };
   };
-  let mountain = makeMesh(createMountainMesh(settings, 240));
-  let dots = makeDots(createInkDots(settings, settings));
-  let foot = makeDots(createFootDots(settings, settings));
+  const initialScene = createMountainScene(settings);
+  let mountain = makeMesh(initialScene.mesh);
+  let dots = makeDots(initialScene.surfaceDots);
+  let foot = makeDots(initialScene.footDots);
+  let mountainCount = initialScene.mountainCount;
+  let sceneIsMulti = settings.multiMountains;
+  let needsFullRebuild = false;
   const options = { depth: true, primitive: { cullMode: "none" } };
   const mountainDraw = new Draw(device, mountainShader, mountain.mesh, {
     ...options,
@@ -226,17 +253,18 @@ async function start() {
   const updateStatus = () => {
     if (settings.previewSvg) return;
     status.classList.remove("error");
-    status.textContent = `${dots.count.toLocaleString()} 山面取樣 · ${foot.count.toLocaleString()} 山腳取樣 · seed ${settings.seed}`;
+    status.textContent = `${mountainCount} 座山 · ${dots.count.toLocaleString()} 山面取樣 · ${foot.count.toLocaleString()} 山腳取樣 · seed ${settings.seed}`;
   };
   const rebuild = (shapeChanged = false, footChanged = false) => {
     try {
-      const dotData = createInkDots(settings, settings);
-      const meshData = shapeChanged ? createMountainMesh(settings, 240) : null;
-      const footData =
-        shapeChanged || footChanged ? createFootDots(settings, settings) : null;
-      const nextDots = makeDots(dotData);
-      const nextMountain = meshData ? makeMesh(meshData) : null;
-      const nextFoot = footData ? makeDots(footData) : null;
+      const rebuildAll = shapeChanged || needsFullRebuild;
+      const scene = createMountainScene(settings, {
+        includeMesh: rebuildAll,
+        includeFoot: rebuildAll || footChanged,
+      });
+      const nextDots = makeDots(scene.surfaceDots);
+      const nextMountain = scene.mesh ? makeMesh(scene.mesh) : null;
+      const nextFoot = scene.footDots ? makeDots(scene.footDots) : null;
       dotsDraw.setMesh(nextDots.mesh);
       dots.free();
       dots = nextDots;
@@ -250,11 +278,21 @@ async function start() {
         foot.free();
         foot = nextFoot;
       }
+      mountainCount = scene.mountainCount;
+      const compositionChanged = sceneIsMulti !== settings.multiMountains;
+      sceneIsMulti = settings.multiMountains;
+      needsFullRebuild = false;
       geometryRevision++;
+      if (compositionChanged) resetView();
       updateStatus();
       svgPreview?.invalidate();
+      return true;
     } catch (error) {
+      // A later spacing-only edit must not mix new dots with the previous
+      // layout's mesh or footprint after a rejected scene rebuild.
+      needsFullRebuild = true;
       reportError(error);
+      return false;
     }
   };
   let stopped = false,
@@ -312,10 +350,13 @@ async function start() {
   const loop = () => {
     if (stopped) return;
     const now = performance.now();
-    if (!settings.previewSvg)
-      orbit.update(Math.min((now - lastTime) / 1000, 0.1), camera);
+    const cameraMoved = orbit.update(
+      Math.min((now - lastTime) / 1000, 0.1),
+      camera,
+    );
     lastTime = now;
     try {
+      if (settings.previewSvg && cameraMoved) svgPreview.cameraChanged();
       if (!exporting && !settings.previewSvg) render();
     } catch (error) {
       stopped = true;
@@ -358,11 +399,21 @@ async function start() {
     }
   };
   const snapshot = () => {
+    const innerWidth = settings.paperWidth - 2 * settings.paperMargin;
+    const innerHeight = settings.paperHeight - 2 * settings.paperMargin;
+    if (
+      !Number.isFinite(settings.paperMargin) ||
+      settings.paperMargin < 0 ||
+      innerWidth <= 0 ||
+      innerHeight <= 0
+    ) {
+      throw new RangeError("邊距必須大於或等於 0，且小於紙張最短邊的一半");
+    }
     const view = camera.getViewMatrix();
     let viewProjection;
-    // Export at physical sheet aspect, independently of the viewport/DPR.
+    // Project into the printable area, independently of viewport/DPR.
     try {
-      camera.setAspect(settings.paperWidth / settings.paperHeight);
+      camera.setAspect(innerWidth / innerHeight);
       viewProjection = camera.getViewProjectionMatrix();
     } finally {
       camera.setAspect(canvas.width / canvas.height);
@@ -378,6 +429,7 @@ async function start() {
     const paper = {
       width: settings.paperWidth,
       height: settings.paperHeight,
+      margin: settings.paperMargin,
       ringSpacing: settings.ringSpacing,
       strokeWidth: settings.svgStrokeWidth,
     };
@@ -401,7 +453,7 @@ async function start() {
   };
   svgPreview = createSvgPreview({
     settings,
-    paperElement: document.querySelector("#paper"),
+    paperElement,
     canvas,
     previewElement: document.querySelector("#svg-preview"),
     snapshot,
@@ -418,12 +470,15 @@ async function start() {
   const syncSvgPreview = () => {
     svgPreview.setEnabled();
     document.querySelector(".hint").innerHTML = settings.previewSvg
-      ? "SVG 線稿預覽 · 尺寸以毫米為單位<br>關閉預覽可轉動視角"
-      : "拖曳轉動 · 滾輪縮放<br>還原視角可回到參考構圖";
+      ? "SVG 線稿預覽 · 拖曳轉動 · 滾輪縮放<br>Shift＋拖曳平移 · 邊距以毫米為單位"
+      : "拖曳轉動 · 滾輪縮放 · Shift＋拖曳平移<br>還原視角可回到參考構圖";
     updateStatus();
   };
   const gui = createControls(settings, {
     rebuild,
+    changeComposition() {
+      rebuild(true);
+    },
     resetView,
     savePNG,
     saveSVG: () => svgPreview.save(),
@@ -446,6 +501,7 @@ async function start() {
       cancelAnimationFrame(raf);
       gui.destroy();
       svgPreview.destroy();
+      inputEvents.abort();
       orbit.destroy();
       for (const r of [
         mountainBind,

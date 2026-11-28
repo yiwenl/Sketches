@@ -3,8 +3,25 @@ import GUI from "lil-gui";
 export function createControls(settings, actions) {
   const gui = new GUI({
     container: document.querySelector("#gui"),
-    title: "單山 · 參數",
+    title: "山水 · 參數",
   });
+  const composition = gui.addFolder("群山排列");
+  composition
+    .add(settings, "multiMountains")
+    .name("群山")
+    .onChange(() => actions.changeComposition());
+  composition
+    .add(settings, "mountainCount", 2, 10, 1)
+    .name("山的數量")
+    .onFinishChange(() => actions.rebuild(true));
+  composition
+    .add(settings, "mountainSpacing", 0.65, 1.6, 0.01)
+    .name("山間距")
+    .onFinishChange(() => actions.rebuild(true));
+  composition
+    .add(settings, "heightVariation", 0, 1.5, 0.01)
+    .name("高低變化")
+    .onFinishChange(() => actions.rebuild(true));
   gui
     .add(settings, "heightThreshold", 0, 3.5, 0.001)
     .name("Height threshold")
@@ -22,6 +39,10 @@ export function createControls(settings, actions) {
   plot
     .add(settings, "paperHeight", 50, 600, 1)
     .name("紙高 mm")
+    .onChange(() => actions.svgChanged());
+  plot
+    .add(settings, "paperMargin", 0, 50, 0.5)
+    .name("邊距 mm")
     .onChange(() => actions.svgChanged());
   plot
     .add(settings, "ringSpacing", 0.02, 0.5, 0.01)
@@ -78,7 +99,7 @@ export function createControls(settings, actions) {
   const shape = gui.addFolder("山形與底墨");
   shape
     .add(settings, "height", 1, 3.5, 0.01)
-    .name("山高")
+    .name("整體山高")
     .onFinishChange(() => actions.rebuild(true));
   shape
     .add(settings, "power", 1, 5, 0.01)

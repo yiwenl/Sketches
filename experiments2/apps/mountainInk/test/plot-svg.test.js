@@ -30,6 +30,7 @@ const base = {
   footDots: dotsOf([]),
   viewProjection: topDown,
   right: [1, 0, 0],
+  paper: { margin: 0 },
   settings: {
     heightThreshold: 0.01,
     dotOffset: 0.004,
