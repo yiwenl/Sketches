@@ -41,6 +41,9 @@ const defaults = Object.freeze({
   inkWash: 0.028,
   invertInk: false,
   hideBaseInk: false,
+  fogEnabled: true,
+  fogDensity: 0.1,
+  fogStart: 18,
   showDots: true,
   showFootDots: true,
   previewSvg: false,
@@ -71,6 +74,7 @@ async function start() {
       settings: "vec4",
       paper: "vec4",
       effects: "vec4",
+      fog: "vec4",
     },
     "MountainInkScene",
   );
@@ -322,6 +326,12 @@ async function start() {
       settings.footBand,
       settings.invertInk ? 1 : 0,
       settings.hideBaseInk ? 1 : 0,
+      0,
+    ]);
+    uniforms.set("fog", [
+      settings.fogEnabled ? settings.fogDensity : 0,
+      settings.fogStart,
+      0,
       0,
     ]);
     uniformBuffer.write(device, uniforms);

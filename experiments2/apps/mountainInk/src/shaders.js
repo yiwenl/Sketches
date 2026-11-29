@@ -7,6 +7,7 @@ struct Scene {
   settings: vec4<f32>, // threshold, y offset, ink radius, ink wash strength
   paper: vec4<f32>, // render width, height, seed, srgb target flag
   effects: vec4<f32>, // footprint height band, invert wash, hide base ink, padding
+  fog: vec4<f32>, // effective density, starting view depth, padding, padding
 }
 @group(0) @binding(0) var<uniform> scene: Scene;
 fn keepHeight(h: f32) -> bool { return h > scene.settings.x; }
@@ -40,6 +41,12 @@ fn paperColor(pixel: vec2<f32>) -> vec3<f32> {
   let grain = (hash(p)-.5)*.009;
   return vec3<f32>(.894, .894, .862) + mottling + fibers + grain;
 }
+fn fogColor(color: vec3<f32>, depth: f32, pixel: vec2<f32>) -> vec3<f32> {
+  if (scene.fog.x <= 0.0 || depth <= scene.fog.y) { return color; }
+  let distance = max(depth - scene.fog.y, 0.0) * scene.fog.x;
+  let amount = 1.0 - exp(-distance * distance);
+  return mix(color, paperColor(pixel), amount);
+}
 `;
 
 export const paperShader =
@@ -62,9 +69,12 @@ struct Out {
   @location(1) normal: vec3<f32>,
   @location(2) height: f32,
   @location(3) ink: f32,
+  @location(4) viewDepth: f32,
 }
 @vertex fn vs_main(@location(0) pos: vec3<f32>, @location(1) uv: vec2<f32>, @location(2) normalInk: vec4<f32>) -> Out {
-  return Out(scene.viewProj*vec4<f32>(pos, 1), uv, normalInk.xyz, pos.y, normalInk.w);
+  let clip = scene.viewProj*vec4<f32>(pos, 1);
+  // The perspective camera's clip w is linear view depth, unlike clip z/w.
+  return Out(clip, uv, normalInk.xyz, pos.y, normalInk.w, clip.w);
 }
 @fragment fn fs_main(input: Out) -> @location(0) vec4<f32> {
   let ink = select(input.ink, 1.0-input.ink, scene.effects.y > 0.5);
@@ -78,7 +88,7 @@ struct Out {
   let wash = (1.0-ink)*scene.settings.w;
   let grain = (hash(input.position.xy)-.5)*.008;
   let color = vec3<f32>(.987, .984, .954) - wash - shade*.035 + fibers + grain;
-  return outputColor(color);
+  return outputColor(fogColor(color, input.viewDepth, input.position.xy));
 }
 `;
 
@@ -91,13 +101,15 @@ struct Out {
   @location(0) uv: vec2<f32>,
   @location(1) params: vec4<f32>,
   @location(2) @interpolate(flat) height: f32,
+  @location(3) viewDepth: f32,
 }
 @vertex fn vs_main(@location(0) corner: vec2<f32>, @location(1) point: vec4<f32>, @location(2) params: vec4<f32>) -> Out {
   var center = point.xyz;
   ${foot ? "center.y = scene.settings.x + scene.settings.y;" : "center.y += scene.settings.y;"}
   let radius = point.w * scene.settings.z;
   let position = center + (scene.right.xyz*corner.x + scene.up.xyz*corner.y)*radius;
-  return Out(scene.viewProj*vec4<f32>(position, 1), corner, params, point.y);
+  let clip = scene.viewProj*vec4<f32>(position, 1);
+  return Out(clip, corner, params, point.y, clip.w);
 }
 @fragment fn fs_main(input: Out) -> @location(0) vec4<f32> {
   if (${foot ? "!keepFootHeight(input.height)" : "!keepHeight(input.height)"}) { discard; }
@@ -109,7 +121,7 @@ struct Out {
   if (length(uv) > rim) { discard; }
   let grain = (noise(uv*13.0 + input.params.w*30.0)-.5)*.065;
   let ink = mix(vec3<f32>(.22,.175,.158), vec3<f32>(.37,.31,.28), input.params.x) + grain;
-  return outputColor(ink);
+  return outputColor(fogColor(ink, input.viewDepth, input.position.xy));
 }
 `
   );

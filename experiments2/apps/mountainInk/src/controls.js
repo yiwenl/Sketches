@@ -31,6 +31,10 @@ export function createControls(settings, actions) {
     .add(settings, "previewSvg")
     .name("Preview SVG")
     .onChange(() => actions.syncSvgPreview());
+  const fog = gui.addFolder("遠景霧化 · Fog");
+  fog.add(settings, "fogEnabled").name("啟用 Fog");
+  fog.add(settings, "fogDensity", 0, 0.5, 0.005).name("霧濃度");
+  fog.add(settings, "fogStart", 0, 45, 0.1).name("起始距離");
   const plot = gui.addFolder("SVG / Plot");
   plot
     .add(settings, "paperWidth", 50, 600, 1)
