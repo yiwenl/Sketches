@@ -374,4 +374,9 @@ export default [
     url: "/Sketches/experiments2/apps/mountain_fold/dist/index.html",
     title: "Mountain Fold",
   },
+  {
+    cover: "assets/img/beyond.jpg",
+    url: "/Sketches/experiments2/apps/beyond/dist/index.html",
+    title: "Beyond",
+  },
 ];
