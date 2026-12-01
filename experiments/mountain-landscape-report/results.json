@@ -1,0 +1,1164 @@
+{
+  "capturedAt": "2026-11-27",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "referenceMatch": "尚未找到可確認的相同作品",
+  "entries": [
+    {
+      "name": "River",
+      "commit": "c013d781",
+      "date": "2016-05-12",
+      "commitMessage": "add river",
+      "description": "水墨群山、河道倒影與小船",
+      "note": "河谷構圖有相似處；沒有紅褐色點狀等高線與紙張邊框。",
+      "method": "existing-dist",
+      "screenshot": "../River/screenshot-2026-11-27.png",
+      "runtime": {
+        "url": "http://127.0.0.1:8765/experiments/River/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "River",
+          "bodyText": "",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            }
+          ],
+          "globals": [
+            "params"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/River/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "drawingLandscape",
+      "commit": "bf63ba27",
+      "date": "2016-06-02",
+      "commitMessage": "add experiment drawing landscape",
+      "description": "粉色天空與互動繪製的水墨山",
+      "note": "已按空白鍵並拖曳兩組筆畫；山形有相似處，風格與參考圖不同。",
+      "method": "existing-dist",
+      "screenshot": "../drawingLandscape/screenshot-2026-11-27.png",
+      "runtime": {
+        "method": "existing-dist",
+        "url": "http://127.0.0.1:8765/experiments/drawingLandscape/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Project Template",
+          "bodyText": "Loading Assets ..\n\nPress space bar to draw",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            }
+          ],
+          "globals": [
+            "params"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/drawingLandscape/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "mountainsOutline",
+      "commit": "bf6ce4f8",
+      "date": "2017-02-16",
+      "commitMessage": "add outlines",
+      "description": "水墨群山、描邊與中央巨人",
+      "note": "中央人物與天空背景不符合參考圖。使用資料夾內目前的 dist。",
+      "method": "existing-dist",
+      "screenshot": "../mountainsOutline/screenshot-2026-11-27.png",
+      "runtime": {
+        "url": "http://127.0.0.1:8765/experiments/mountainsOutline/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Project Template",
+          "bodyText": "Loading Assets ..\n\nClose Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 80,
+              "cssHeight": 48,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            }
+          ],
+          "globals": [
+            "params",
+            "gui"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [
+          "Failed to load resource: the server responded with a status of 404 (File not found)"
+        ],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/mountainsOutline/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "landscape01",
+      "commit": "a5d78f60",
+      "date": "2019-01-24",
+      "commitMessage": "add xmas2018 to front page",
+      "description": "彩色法線山峰與霧",
+      "note": "原本 dist 顯示雕像；從原始碼建置後才呈現山峰。",
+      "method": "source-build",
+      "screenshot": "../landscape01/screenshot-2026-11-27.png",
+      "runtime": {
+        "method": "source-build",
+        "previous": {
+          "url": "http://127.0.0.1:8765/experiments/landscape01/dist/index.html",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "info": {
+            "title": "Project Template",
+            "bodyText": "Loading Assets ...\n\nroughness\nmetallic\nClose Controls",
+            "bodyClass": "",
+            "canvases": [
+              {
+                "width": 1280,
+                "height": 800,
+                "cssWidth": 1280,
+                "cssHeight": 800,
+                "display": "block"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 80,
+                "cssHeight": 48,
+                "display": "block"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 0,
+                "cssHeight": 0,
+                "display": "none"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 0,
+                "cssHeight": 0,
+                "display": "none"
+              }
+            ],
+            "globals": [
+              "gui"
+            ]
+          },
+          "issue": null,
+          "errors": [],
+          "warnings": [],
+          "failed": [],
+          "missing": [],
+          "screenshot": "experiments/landscape01/screenshot-2026-11-27.png"
+        },
+        "url": "http://127.0.0.1:8765/experiments/landscape01/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Project Template",
+          "bodyText": "Loading Assets ...\n\nfloorSize\nmountainHeight\nmountainScale\nnumMountains\nnumSlices\nnoiseScale\nmisOffset\nfogMovingSpeed\nClose Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 80,
+              "cssHeight": 48,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            }
+          ],
+          "globals": [
+            "gui"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/landscape01/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "Mountain",
+      "commit": "3148ac47",
+      "date": "2016-03-10",
+      "commitMessage": "another mountain",
+      "description": "室內背景中的單塊灰色地形",
+      "note": "單座噪聲地形，並非紙上群山。",
+      "method": "existing-dist",
+      "screenshot": "../Mountain/screenshot-2026-11-27.png",
+      "runtime": {
+        "url": "http://127.0.0.1:8765/experiments/Mountain/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Mask",
+          "bodyText": "Loading Assets ..\n\noffset\nthreshold\nblurRange\ndebug\nOpen Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            }
+          ],
+          "globals": [
+            "params",
+            "alfrid"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/Mountain/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "ColdMountain",
+      "commit": "e5d8d611",
+      "date": "2016-03-09",
+      "commitMessage": "add cold mountain",
+      "description": "雪景中的雕像",
+      "note": "可執行，但目前預覽主體為雕像。",
+      "method": "existing-dist",
+      "screenshot": "../ColdMountain/screenshot-2026-11-27.png",
+      "runtime": {
+        "url": "http://127.0.0.1:8765/experiments/ColdMountain/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Mask",
+          "bodyText": "Loading Assets ..\n\noffset\nthreshold\nexposure\nblurRange\ndebug\nOpen Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            }
+          ],
+          "globals": [
+            "params",
+            "alfrid"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/ColdMountain/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "mountain01",
+      "commit": "48480a0c",
+      "date": "2018-06-10",
+      "commitMessage": "add camera 01",
+      "description": "深色地形與強烈光照",
+      "note": "原 dist 缺資源而報錯；重建原始碼後可渲染。",
+      "method": "source-build",
+      "screenshot": "../mountain01/screenshot-2026-11-27.png",
+      "runtime": {
+        "method": "source-build",
+        "previous": {
+          "url": "http://127.0.0.1:8765/experiments/mountain01/dist/index.html",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "info": {
+            "title": "Project Template",
+            "bodyText": "Loading Assets ...",
+            "bodyClass": "isLoading",
+            "canvases": [
+              {
+                "width": 1280,
+                "height": 800,
+                "cssWidth": 1280,
+                "cssHeight": 800,
+                "display": "block"
+              }
+            ],
+            "globals": [
+              "params",
+              "gui"
+            ]
+          },
+          "issue": null,
+          "errors": [
+            "TypeError: Cannot read properties of undefined (reading 'file')\n    at getAsset (http://127.0.0.1:8765/experiments/mountain01/dist/assets/js/app.js:1:90939)\n    at http://127.0.0.1:8765/experiments/mountain01/dist/assets/js/app.js:1:91145\n    at Array.map (<anonymous>)\n    at Assets.init (http://127.0.0.1:8765/experiments/mountain01/dist/assets/js/app.js:1:91096)\n    at _init3D (http://127.0.0.1:8765/experiments/mountain01/dist/assets/js/app.js:1:147896)\n    at Emitter._onImageLoaded (http://127.0.0.1:8765/experiments/mountain01/dist/assets/js/app.js:1:147627)\n    at EventEmitter.emit (http://127.0.0.1:8765/experiments/mountain01/dist/assets/js/app.js:1:339438)\n    at checkComplete (http://127.0.0.1:8765/experiments/mountain01/dist/assets/js/app.js:1:337216)\n    at Emitter.errorHandler (http://127.0.0.1:8765/experiments/mountain01/dist/assets/js/app.js:1:336976)\n    at Emitter.g (http://127.0.0.1:8765/experiments/mountain01/dist/assets/js/app.js:1:340491)"
+          ],
+          "warnings": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "failed": [],
+          "missing": [
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/img/aomap.jpg",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/img/noise.png",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/img/irr_negx.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/img/irr_negz.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/img/irr_negy.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/img/irr_posx.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/img/irr_posz.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/img/studio_radiance.dds",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/img/irr_posy.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountain01/dist/assets/obj/model.obj",
+              "status": 404
+            }
+          ],
+          "screenshot": "experiments/mountain01/screenshot-2026-11-27.png"
+        },
+        "url": "http://127.0.0.1:8765/experiments/mountain01/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Project Template",
+          "bodyText": "Loading Assets ...\n\nlightIntensity\nRegenerate\nClose Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 80,
+              "cssHeight": 48,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            }
+          ],
+          "globals": [
+            "gui"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/mountain01/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "landscape",
+      "commit": "cd3398c0",
+      "date": "2016-06-13",
+      "commitMessage": "add landscape exp",
+      "description": "座標軸與點陣模板",
+      "note": "可載入；目前原始碼仍是未完成的地形模板。",
+      "method": "existing-dist",
+      "screenshot": "../landscape/screenshot-2026-11-27.png",
+      "runtime": {
+        "url": "http://127.0.0.1:8765/experiments/landscape/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Project Template",
+          "bodyText": "Loading Assets ..\n\nClose Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            }
+          ],
+          "globals": [
+            "gui"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/landscape/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "mountains",
+      "commit": "7e89272f",
+      "date": "2019-03-16",
+      "commitMessage": "add taichi",
+      "description": "球體與彩色體積霧測試",
+      "note": "原 dist 報錯；重建後可渲染，但內容不是群山。",
+      "method": "source-build",
+      "screenshot": "../mountains/screenshot-2026-11-27.png",
+      "runtime": {
+        "method": "source-build",
+        "previous": {
+          "url": "http://127.0.0.1:8765/experiments/mountains/dist/index.html",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "info": {
+            "title": "Project Template",
+            "bodyText": "Loading Assets ...\n\nClose Controls",
+            "bodyClass": "isLoading",
+            "canvases": [
+              {
+                "width": 1280,
+                "height": 800,
+                "cssWidth": 1280,
+                "cssHeight": 800,
+                "display": "block"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 80,
+                "cssHeight": 48,
+                "display": "block"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 0,
+                "cssHeight": 0,
+                "display": "none"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 0,
+                "cssHeight": 0,
+                "display": "none"
+              }
+            ],
+            "globals": [
+              "gui"
+            ]
+          },
+          "issue": null,
+          "errors": [
+            "TypeError: Cannot read properties of undefined (reading 'file')\n    at getAsset (http://127.0.0.1:8765/experiments/mountains/dist/assets/js/app.js:794:4)\n    at http://127.0.0.1:8765/experiments/mountains/dist/assets/js/app.js:806:14\n    at Array.map (<anonymous>)\n    at Assets.init (http://127.0.0.1:8765/experiments/mountains/dist/assets/js/app.js:804:32)\n    at _init3D (http://127.0.0.1:8765/experiments/mountains/dist/assets/js/app.js:1165:19)\n    at Emitter._onImageLoaded (http://127.0.0.1:8765/experiments/mountains/dist/assets/js/app.js:1142:2)\n    at EventEmitter.emit (http://127.0.0.1:8765/experiments/mountains/dist/assets/js/app.js:2354:17)\n    at checkComplete (http://127.0.0.1:8765/experiments/mountains/dist/assets/js/app.js:2175:19)\n    at Emitter.errorHandler (http://127.0.0.1:8765/experiments/mountains/dist/assets/js/app.js:2155:9)\n    at Emitter.g (http://127.0.0.1:8765/experiments/mountains/dist/assets/js/app.js:2430:16)"
+          ],
+          "warnings": [
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)",
+            "Failed to load resource: the server responded with a status of 404 (File not found)"
+          ],
+          "failed": [],
+          "missing": [
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/aomap.jpg",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/brdfLUT.png",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/noise.png",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/obj/model.obj",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/irr_negx.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/irr_negz.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/irr_negy.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/irr_posy.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/irr_posx.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/irr_posz.hdr",
+              "status": 404
+            },
+            {
+              "url": "http://127.0.0.1:8765/experiments/mountains/dist/assets/img/studio_radiance.dds",
+              "status": 404
+            }
+          ],
+          "screenshot": "experiments/mountains/screenshot-2026-11-27.png"
+        },
+        "url": "http://127.0.0.1:8765/experiments/mountains/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Project Template",
+          "bodyText": "Loading Assets ...\n\nClose Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 80,
+              "cssHeight": 48,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            }
+          ],
+          "globals": [
+            "gui"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/mountains/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "sunrise",
+      "commit": "64660921",
+      "date": "2016-05-31",
+      "commitMessage": "update nike",
+      "description": "灰色山丘與投影",
+      "note": "原 dist 為模板；重建後呈現山丘。",
+      "method": "source-build",
+      "screenshot": "../sunrise/screenshot-2026-11-27.png",
+      "runtime": {
+        "method": "source-build",
+        "previous": {
+          "url": "http://127.0.0.1:8765/experiments/sunrise/dist/index.html",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "info": {
+            "title": "Project Template",
+            "bodyText": "Loading Assets ..\n\nClose Controls",
+            "bodyClass": "",
+            "canvases": [
+              {
+                "width": 1280,
+                "height": 800,
+                "cssWidth": 1280,
+                "cssHeight": 800,
+                "display": "block"
+              }
+            ],
+            "globals": [
+              "gui"
+            ]
+          },
+          "issue": null,
+          "errors": [],
+          "warnings": [],
+          "failed": [],
+          "missing": [],
+          "screenshot": "experiments/sunrise/screenshot-2026-11-27.png"
+        },
+        "url": "http://127.0.0.1:8765/experiments/sunrise/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Project Template",
+          "bodyText": "Loading Assets ..\n\nClose Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            }
+          ],
+          "globals": [
+            "params",
+            "gui"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/sunrise/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "lostWorld",
+      "commit": "69438f16",
+      "date": "2017-04-11",
+      "commitMessage": "Combined maps",
+      "description": "星空、遠山、倒影與帆船",
+      "note": "原 dist 為模板；重建後呈現夜間景觀。",
+      "method": "source-build",
+      "screenshot": "../lostWorld/screenshot-2026-11-27.png",
+      "runtime": {
+        "method": "source-build",
+        "previous": {
+          "url": "http://127.0.0.1:8765/experiments/lostWorld/dist/index.html",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "info": {
+            "title": "Project Template",
+            "bodyText": "Loading Assets ..\n\nClose Controls",
+            "bodyClass": "",
+            "canvases": [
+              {
+                "width": 1280,
+                "height": 800,
+                "cssWidth": 1280,
+                "cssHeight": 800,
+                "display": "block"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 80,
+                "cssHeight": 48,
+                "display": "block"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 0,
+                "cssHeight": 0,
+                "display": "none"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 0,
+                "cssHeight": 0,
+                "display": "none"
+              }
+            ],
+            "globals": [
+              "gui"
+            ]
+          },
+          "issue": null,
+          "errors": [],
+          "warnings": [],
+          "failed": [],
+          "missing": [],
+          "screenshot": "experiments/lostWorld/screenshot-2026-11-27.png"
+        },
+        "url": "http://127.0.0.1:8765/experiments/lostWorld/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Project Template",
+          "bodyText": "Loading Assets ..\n\nClose Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 80,
+              "cssHeight": 48,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            }
+          ],
+          "globals": [
+            "params",
+            "gui"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/lostWorld/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "erosion",
+      "commit": "7490b071",
+      "date": "2020-09-11",
+      "commitMessage": "add trails",
+      "description": "侵蝕地形、雨滴與除錯貼圖",
+      "note": "原 dist 黑畫面；重建後可渲染。主要新版於 2024-01-10 提交。",
+      "method": "source-build",
+      "screenshot": "../erosion/screenshot-2026-11-27.png",
+      "runtime": {
+        "method": "source-build",
+        "previous": {
+          "url": "http://127.0.0.1:8765/experiments/erosion/dist/index.html",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "info": {
+            "title": "FXHASH project",
+            "bodyText": "System\nmargin\nbackground\nshowThumbnail\nautoSave\nSave Settings\nReset Default\nClose Controls",
+            "bodyClass": "",
+            "canvases": [
+              {
+                "width": 2160,
+                "height": 2700,
+                "cssWidth": 560,
+                "cssHeight": 700,
+                "display": "block"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 80,
+                "cssHeight": 48,
+                "display": "block"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 0,
+                "cssHeight": 0,
+                "display": "none"
+              },
+              {
+                "width": 80,
+                "height": 48,
+                "cssWidth": 0,
+                "cssHeight": 0,
+                "display": "none"
+              }
+            ],
+            "globals": [
+              "gui"
+            ]
+          },
+          "issue": null,
+          "errors": [],
+          "warnings": [],
+          "failed": [],
+          "missing": [],
+          "screenshot": "experiments/erosion/screenshot-2026-11-27.png"
+        },
+        "url": "http://127.0.0.1:8765/experiments/erosion/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "FXHASH project",
+          "bodyText": "",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 2160,
+              "height": 2700,
+              "cssWidth": 560,
+              "cssHeight": 700,
+              "display": "block"
+            }
+          ],
+          "globals": []
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/erosion/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "particlesValley",
+      "commit": "d93be35c",
+      "date": "2016-06-10",
+      "commitMessage": "rename exp",
+      "description": "黑白點雲谷地",
+      "note": "原名 dotMountain，2016-06-10 同日改名；沒有參考圖的紙張與紅色山面。",
+      "method": "existing-dist",
+      "screenshot": "../particlesValley/screenshot-2026-11-27.png",
+      "runtime": {
+        "url": "http://127.0.0.1:8765/experiments/particlesValley/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Particles Valley",
+          "bodyText": "Drawing by Viggo Mörck\n\nPress space bar to toggle different camera view.",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            }
+          ],
+          "globals": [
+            "params"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/particlesValley/screenshot-2026-11-27.png"
+      }
+    },
+    {
+      "name": "twoWorld",
+      "commit": "3c80af29",
+      "date": "2017-07-31",
+      "commitMessage": "two worlds",
+      "description": "黑白樹木、地面與彩色入口",
+      "note": "原 dist 為模板；重建後可渲染，目前不是參考圖的山景。",
+      "method": "source-build",
+      "screenshot": "../twoWorld/screenshot-2026-11-27.png",
+      "runtime": {
+        "method": "source-build",
+        "previous": {
+          "method": "source-build",
+          "previous": {
+            "url": "http://127.0.0.1:8765/experiments/twoWorld/dist/index.html",
+            "viewport": {
+              "width": 1280,
+              "height": 800
+            },
+            "info": {
+              "title": "Project Template",
+              "bodyText": "Loading Assets ..\n\nClose Controls",
+              "bodyClass": "",
+              "canvases": [
+                {
+                  "width": 1280,
+                  "height": 800,
+                  "cssWidth": 1280,
+                  "cssHeight": 800,
+                  "display": "block"
+                },
+                {
+                  "width": 80,
+                  "height": 48,
+                  "cssWidth": 80,
+                  "cssHeight": 48,
+                  "display": "block"
+                },
+                {
+                  "width": 80,
+                  "height": 48,
+                  "cssWidth": 0,
+                  "cssHeight": 0,
+                  "display": "none"
+                },
+                {
+                  "width": 80,
+                  "height": 48,
+                  "cssWidth": 0,
+                  "cssHeight": 0,
+                  "display": "none"
+                }
+              ],
+              "globals": [
+                "gui"
+              ]
+            },
+            "issue": null,
+            "errors": [],
+            "warnings": [],
+            "failed": [],
+            "missing": [],
+            "screenshot": "experiments/twoWorld/screenshot-2026-11-27.png"
+          },
+          "url": "http://127.0.0.1:8765/experiments/twoWorld/dist/index.html",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "info": {
+            "title": "Project Template",
+            "bodyText": "Loading Assets ..",
+            "bodyClass": "",
+            "canvases": [],
+            "globals": []
+          },
+          "issue": null,
+          "errors": [
+            "TypeError: Cannot read properties of undefined (reading 'mat4')\n    at new GLTool (http://127.0.0.1:8765/experiments/twoWorld/dist/assets/js/bundle.js:9084:45)\n    at Object.<anonymous> (http://127.0.0.1:8765/experiments/twoWorld/dist/assets/js/bundle.js:9419:11)\n    at __webpack_require__ (http://127.0.0.1:8765/experiments/twoWorld/dist/assets/js/bundle.js:20:30)\n    at Object.<anonymous> (http://127.0.0.1:8765/experiments/twoWorld/dist/assets/js/bundle.js:218:16)\n    at __webpack_require__ (http://127.0.0.1:8765/experiments/twoWorld/dist/assets/js/bundle.js:20:30)\n    at Object.<anonymous> (http://127.0.0.1:8765/experiments/twoWorld/dist/assets/js/bundle.js:51:16)\n    at __webpack_require__ (http://127.0.0.1:8765/experiments/twoWorld/dist/assets/js/bundle.js:20:30)\n    at http://127.0.0.1:8765/experiments/twoWorld/dist/assets/js/bundle.js:40:18\n    at http://127.0.0.1:8765/experiments/twoWorld/dist/assets/js/bundle.js:43:10"
+          ],
+          "warnings": [],
+          "failed": [],
+          "missing": [],
+          "screenshot": "experiments/twoWorld/screenshot-2026-11-27.png"
+        },
+        "url": "http://127.0.0.1:8765/experiments/twoWorld/dist/index.html",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "info": {
+          "title": "Project Template",
+          "bodyText": "Loading Assets ..\n\ndebug\nmove\nClose Controls",
+          "bodyClass": "",
+          "canvases": [
+            {
+              "width": 1280,
+              "height": 800,
+              "cssWidth": 1280,
+              "cssHeight": 800,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 80,
+              "cssHeight": 48,
+              "display": "block"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            },
+            {
+              "width": 80,
+              "height": 48,
+              "cssWidth": 0,
+              "cssHeight": 0,
+              "display": "none"
+            }
+          ],
+          "globals": [
+            "params",
+            "gui"
+          ]
+        },
+        "issue": null,
+        "errors": [],
+        "warnings": [],
+        "failed": [],
+        "missing": [],
+        "screenshot": "experiments/twoWorld/screenshot-2026-11-27.png"
+      }
+    }
+  ]
+}

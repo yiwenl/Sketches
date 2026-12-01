@@ -1,0 +1,67 @@
+{
+  "dotMountains": {
+    "root": "/Users/yi-wenlin/Development/fxhash-projects/dotMountains",
+    "slug": "dotMountains",
+    "method": "source-build",
+    "issue": null,
+    "errors": [],
+    "missing": [],
+    "warnings": [],
+    "description": "白色點陣錐形群山、黑色背景",
+    "note": "山形與點陣最接近；缺少紙張邊框、紅色等高線與白色裝飾圓點。dotMountains copy/src 與此版相同。",
+    "firstCommit": "59e866c",
+    "firstCommitDate": "2022-05-29"
+  },
+  "inkMountain": {
+    "root": "/Users/yi-wenlin/Development/fxhash-projects/inkMountain",
+    "slug": "inkMountain",
+    "method": "source-build",
+    "issue": null,
+    "errors": [],
+    "missing": [],
+    "warnings": [],
+    "description": "黑色環狀水墨筆觸",
+    "note": "目前畫面沒有參考圖的群山河谷。",
+    "firstCommit": "b8e72ba",
+    "firstCommitDate": "2022-05-15"
+  },
+  "dotLineMountains": {
+    "root": "/Users/yi-wenlin/Development/fxhash-projects/dotLineMountains",
+    "slug": "dotLineMountains",
+    "method": "source-build",
+    "issue": null,
+    "errors": [],
+    "missing": [],
+    "warnings": [],
+    "description": "深色底上的紅白點狀波紋",
+    "note": "有點狀曲線，但構圖是滿版橫向波紋。",
+    "firstCommit": "e459ef4",
+    "firstCommitDate": "2023-01-24"
+  },
+  "_ab/mountainShape": {
+    "root": "/Users/yi-wenlin/Development/fxhash-projects/_ab/mountainShape",
+    "slug": "_ab-mountainShape",
+    "method": "source-build",
+    "issue": null,
+    "errors": [],
+    "missing": [],
+    "warnings": [],
+    "description": "綠灰色紙感層疊山形",
+    "note": "有紙感山形；沒有紅點等高線。",
+    "firstCommit": "b71a663",
+    "firstCommitDate": "2022-02-25"
+  },
+  "_ab/landscape002": {
+    "root": "/Users/yi-wenlin/Development/fxhash-projects/_ab/landscape002",
+    "slug": "_ab-landscape002",
+    "method": "source-build",
+    "issue": null,
+    "errors": [],
+    "missing": [],
+    "warnings": [],
+    "description": "白底黑灰色點描層疊山",
+    "note": "單列漸層山形，與參考圖的兩側群山不同。",
+    "firstCommit": "0513157",
+    "firstCommitDate": "2022-02-07"
+  }
+}
