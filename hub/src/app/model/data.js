@@ -388,5 +388,11 @@ export default [
     cover: "assets/img/ribbon03.jpg",
     url: "/Sketches/experiments2/apps/ribbon03/dist/index.html",
     title: "Updraft",
+    homePriority: 1,
+  },
+  {
+    cover: "assets/img/filament_vortex.jpg",
+    url: "/Sketches/experiments2/apps/filament_vortex/dist/index.html",
+    title: "Whorl",
   },
 ];

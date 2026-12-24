@@ -40,8 +40,10 @@ export const viewport = {
 export default async function Home() {
   const { experiments } = await getData();
 
-  const data = experiments.concat();
-  data.reverse();
+  // Detail URLs use the original array index, independent of homepage order.
+  const data = experiments
+    .map((experiment, id) => ({ ...experiment, id }))
+    .sort((a, b) => (b.homePriority ?? 0) - (a.homePriority ?? 0) || b.id - a.id);
 
   return (
     <main className={styles.main}>
